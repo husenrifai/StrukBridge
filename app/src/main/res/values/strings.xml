@@ -1,0 +1,81 @@
+<resources>
+    <string name="app_name">StrukBridge</string>
+    <string name="app_subtitle">Thermal 58mm • Multi-Admin</string>
+
+    <string name="status_active">Service Aktif (SSE)</string>
+    <string name="status_active_desc">Terhubung real-time • Hemat baterai</string>
+    <string name="status_printing">Sedang Mencetak</string>
+    <string name="status_printing_desc">Mengirim data ESC/POS ke printer…</string>
+    <string name="status_stopped">Service Mati</string>
+    <string name="status_stopped_desc">Tekan Aktifkan Service untuk mulai mendengar antrean</string>
+    <string name="status_error">Terjadi Kendala</string>
+
+    <string name="metric_printed">Tercetak</string>
+    <string name="metric_queue">Antrean</string>
+    <string name="metric_interval">Mode</string>
+    <string name="metric_interval_value">SSE</string>
+
+    <string name="label_last_print">Terakhir mencetak</string>
+    <string name="label_last_poll">Sinyal SSE terakhir</string>
+    <string name="label_last_error">Error terakhir</string>
+    <string name="value_none">Belum ada</string>
+
+    <string name="btn_start_service">Aktifkan Service</string>
+    <string name="btn_stop_service">Matikan Service</string>
+    <string name="btn_save_settings">Simpan Pengaturan</string>
+    <string name="btn_test_print">Tes Cetak</string>
+    <string name="btn_check_queue">Cek Sekarang</string>
+    <string name="btn_grant_permission">Izinkan</string>
+    <string name="btn_open_settings">Pengaturan</string>
+    <string name="btn_close">Tutup</string>
+    <string name="btn_copy_url">Salin URL</string>
+    <string name="btn_refresh_devices">Segarkan daftar printer</string>
+    <string name="btn_preview_receipt">Lihat struk</string>
+    <string name="btn_clear_log">Bersihkan</string>
+
+    <string name="section_status">Status Layanan</string>
+    <string name="section_config">Pengaturan Printer &amp; Firebase</string>
+    <string name="section_preview">Pratinjau Struk 58mm</string>
+    <string name="section_logs">Log Aktivitas</string>
+
+    <string name="field_printer">Printer Thermal Bluetooth (Paired)</string>
+    <string name="field_printer_placeholder">Pilih printer yang sudah di-pair</string>
+    <string name="field_printer_empty">Belum ada perangkat Bluetooth ter-pair</string>
+    <string name="field_firebase_url">URL Dasar Firebase Realtime DB</string>
+    <string name="field_firebase_hint">https://nama-project.firebasedatabase.app/antrean_print</string>
+    <string name="field_admin_id">ID Admin / Device</string>
+    <string name="field_admin_hint">admin1</string>
+    <string name="field_monitored_url">URL yang dipantau otomatis</string>
+
+    <string name="permission_banner_title">Izin Bluetooth &amp; Notifikasi Diperlukan</string>
+    <string name="permission_banner_desc">Aktifkan izin agar aplikasi dapat menemukan printer thermal ter-pair dan menampilkan status service di latar belakang.</string>
+
+    <string name="msg_settings_saved">Pengaturan berhasil disimpan</string>
+    <string name="msg_url_copied">URL antrean disalin</string>
+    <string name="msg_test_print_sending">Mengirim struk tes ke printer…</string>
+    <string name="msg_test_print_success">Struk tes STRUKBRIDGE berhasil dicetak!</string>
+    <string name="msg_no_printer_selected">Pilih printer Bluetooth terlebih dahulu</string>
+    <string name="msg_invalid_firebase_url">URL Firebase harus diawali https:// atau http://</string>
+    <string name="msg_empty_admin_id">ID Admin / Device wajib diisi</string>
+    <string name="msg_empty_logs">Belum ada aktivitas cetak. Struk yang masuk dari Firebase atau Tes Cetak akan tercatat di sini.</string>
+
+    <string name="notif_channel_name">StrukBridge Service</string>
+    <string name="notif_channel_desc">Notifikasi layanan pencetakan struk thermal otomatis di latar belakang.</string>
+    <string name="notif_title">StrukBridge Aktif</string>
+    <string name="notif_action_stop">Matikan</string>
+
+    <string name="dialog_receipt_title">Pratinjau Struk 58mm</string>
+    <string name="dialog_receipt_subtitle">Format 32 karakter/baris (ESC/POS UTF-8)</string>
+
+    <string name="cd_brand_logo">Logo StrukBridge</string>
+    <string name="cd_status_indicator">Indikator status layanan</string>
+    <string name="cd_printer_icon">Ikon printer thermal</string>
+    <string name="cd_firebase_icon">Ikon database Firebase</string>
+    <string name="cd_admin_icon">Ikon identitas admin</string>
+    <string name="cd_service_action">Tombol aktifkan atau matikan service</string>
+    <string name="cd_copy_url">Salin URL pantauan</string>
+    <string name="cd_refresh_printers">Muat ulang daftar printer Bluetooth</string>
+    <string name="cd_preview_receipt">Buka pratinjau struk tes 58mm</string>
+    <string name="cd_error_icon">Ikon peringatan error</string>
+    <string name="cd_success_icon">Ikon sukses cetak</string>
+</resources>
