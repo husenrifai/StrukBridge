@@ -11,6 +11,10 @@ import com.example.network.FirebaseQueueClient
 import com.example.network.QueueFetchResult
 import com.example.printer.BluetoothPrinterClient
 import com.example.printer.EscPosFormatter
+import com.example.printer.IncomingParseResult
+import com.example.printer.IncomingPrintKind
+import com.example.printer.IncomingPrintParser
+import com.example.printer.IncomingPrintPayload
 import com.example.printer.PairedPrinter
 import com.example.printer.PrintResult
 import com.example.service.BridgeStatus
@@ -40,6 +44,8 @@ data class BridgeFormState(
     val isTestingPrint: Boolean = false,
     val isCheckingQueue: Boolean = false,
     val showReceiptDialog: Boolean = false,
+    val pendingIncomingPrint: IncomingPrintPayload? = null,
+    val isPrintingIncoming: Boolean = false,
 ) {
     val monitoredUrl: String
         get() = PrintConfig.buildQueueUrl(firebaseBaseUrl, adminId)
@@ -271,6 +277,90 @@ class PrintBridgeViewModel(application: Application) : AndroidViewModel(applicat
                 }
                 is QueueFetchResult.Error -> {
                     PrintStateStore.recordError(appContext, result.message)
+                    emitMessage(result.message, isError = true)
+                }
+            }
+        }
+    }
+
+    fun handleIncomingIntent(intent: Intent?) {
+        if (intent == null || !IncomingPrintParser.isSupportedAction(intent)) return
+
+        viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) {
+                IncomingPrintParser.parse(appContext.contentResolver, intent)
+            }
+            when (result) {
+                is IncomingParseResult.Success -> {
+                    // Refresh paired printers & ensure saved printer info is current
+                    refreshPrinters()
+                    _formState.update {
+                        it.copy(
+                            pendingIncomingPrint = result.payload,
+                            isPrintingIncoming = false,
+                        )
+                    }
+                    val kindLabel = if (result.payload.kind == IncomingPrintKind.RAW_ESC_POS) {
+                        "ESC/POS raw"
+                    } else {
+                        "teks"
+                    }
+                    PrintStateStore.appendLog(
+                        "Diterima ($kindLabel): ${result.payload.displayName}",
+                        LogLevel.INFO,
+                    )
+                }
+                is IncomingParseResult.Error -> {
+                    PrintStateStore.recordError(appContext, result.message)
+                    emitMessage(result.message, isError = true)
+                }
+                IncomingParseResult.NotApplicable -> Unit
+            }
+        }
+    }
+
+    fun dismissIncomingPrint() {
+        if (_formState.value.isPrintingIncoming) return
+        _formState.update { it.copy(pendingIncomingPrint = null) }
+    }
+
+    fun confirmIncomingPrint() {
+        val current = _formState.value
+        val payload = current.pendingIncomingPrint ?: return
+        if (current.isPrintingIncoming) return
+
+        val savedMac = current.selectedMac.ifBlank { preferences.loadConfig().printerMac }
+        if (savedMac.isBlank()) {
+            emitMessage("Pilih printer Bluetooth terlebih dahulu", isError = true)
+            return
+        }
+
+        _formState.update { it.copy(isPrintingIncoming = true) }
+
+        viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) {
+                // Kirim raw bytes langsung tanpa mengubah byte untuk file .bin/.prn
+                printerClient.printBytes(savedMac, payload.rawBytes)
+            }
+            when (result) {
+                is PrintResult.Success -> {
+                    val label = if (payload.kind == IncomingPrintKind.RAW_ESC_POS) {
+                        "File ESC/POS: ${payload.displayName}"
+                    } else {
+                        "Cetak Teks: ${payload.displayName}"
+                    }
+                    PrintStateStore.recordPrintSuccess(appContext, label)
+                    _formState.update {
+                        it.copy(
+                            isPrintingIncoming = false,
+                            pendingIncomingPrint = null,
+                        )
+                    }
+                    emitMessage("Berhasil mencetak ${payload.displayName}")
+                }
+                is PrintResult.Error -> {
+                    PrintStateStore.recordError(appContext, result.message)
+                    _formState.update { it.copy(isPrintingIncoming = false) }
                     emitMessage(result.message, isError = true)
                 }
             }

@@ -67,6 +67,16 @@
     <string name="dialog_receipt_title">Pratinjau Struk 58mm</string>
     <string name="dialog_receipt_subtitle">Format 32 karakter/baris (ESC/POS UTF-8)</string>
 
+    <string name="dialog_incoming_title">Siap Dicetak</string>
+    <string name="dialog_incoming_badge_raw">ESC/POS Raw</string>
+    <string name="dialog_incoming_badge_text">Teks UTF-8</string>
+    <string name="dialog_incoming_raw_note">Byte biner ESC/POS akan dikirim apa adanya ke printer tanpa diubah.</string>
+    <string name="dialog_incoming_no_printer">Belum ada printer Bluetooth dipilih. Pilih printer di halaman utama terlebih dahulu.</string>
+    <string name="dialog_incoming_target_printer">Printer tujuan</string>
+    <string name="btn_print_now">Cetak Sekarang</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="label_shared_text">Teks yang dibagikan</string>
+
     <string name="cd_brand_logo">Logo StrukBridge</string>
     <string name="cd_status_indicator">Indikator status layanan</string>
     <string name="cd_printer_icon">Ikon printer thermal</string>
@@ -78,4 +88,5 @@
     <string name="cd_preview_receipt">Buka pratinjau struk tes 58mm</string>
     <string name="cd_error_icon">Ikon peringatan error</string>
     <string name="cd_success_icon">Ikon sukses cetak</string>
+    <string name="cd_incoming_file_icon">Ikon file atau teks yang akan dicetak</string>
 </resources>

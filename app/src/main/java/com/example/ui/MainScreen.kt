@@ -71,6 +71,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.R
 import com.example.ui.components.ActivityLogCard
 import com.example.ui.components.ConfigCard
+import com.example.ui.components.IncomingPrintDialog
 import com.example.ui.components.ReceiptPreviewDialog
 import com.example.ui.components.StatusHeroCard
 
@@ -169,6 +170,16 @@ fun MainScreen(
         ReceiptPreviewDialog(
             receiptText = viewModel.buildPreviewText(),
             onDismiss = { viewModel.setReceiptDialogVisible(false) },
+        )
+    }
+
+    formState.pendingIncomingPrint?.let { incomingPayload ->
+        IncomingPrintDialog(
+            payload = incomingPayload,
+            targetPrinterLabel = formState.displayPrinterLabel,
+            isPrinting = formState.isPrintingIncoming,
+            onPrintNow = viewModel::confirmIncomingPrint,
+            onDismiss = viewModel::dismissIncomingPrint,
         )
     }
 
